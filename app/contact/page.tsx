@@ -18,7 +18,7 @@ export default function ContactPage() {
         lede="Use this form for a question about the idea. There is no inbox connected yet, so a valid message stays in your browser and is not delivered."
       />
       <Container className="max-w-xl">
-        <div className="rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+        <div className="rounded-[2rem] border border-line bg-surface p-5 sm:p-8">
           <ContactForm />
         </div>
       </Container>

@@ -15,7 +15,7 @@ export function PageIntro({
   return (
     <Container className="pt-12 pb-8 sm:pt-16">
       {eyebrow ? (
-        <p className="text-sm font-semibold text-violet">{eyebrow}</p>
+        <p className="text-sm font-semibold text-violet-text">{eyebrow}</p>
       ) : null}
       <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl">
         {title}

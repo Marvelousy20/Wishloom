@@ -8,7 +8,7 @@ import type {
 import { cn } from "@/lib/cn"
 
 export const controlClass =
-  "w-full rounded-2xl border border-line bg-white px-4 text-base text-ink outline-none transition-colors placeholder:text-muted/80 focus-visible:border-violet"
+  "w-full rounded-2xl border border-line bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-muted/80 focus-visible:border-violet"
 
 export function Field({
   label,

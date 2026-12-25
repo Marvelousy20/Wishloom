@@ -20,7 +20,7 @@ export default function HomePage() {
       <section id="discover" className="scroll-mt-24 py-20 sm:py-28">
         <Container>
           <Reveal>
-            <p className="text-sm font-semibold text-violet">Discover</p>
+            <p className="text-sm font-semibold text-violet-text">Discover</p>
             <h2 className="mt-2 max-w-xl font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
               Your next little act of kindness
             </h2>

@@ -6,7 +6,7 @@ import { footerExplore, footerTrust } from "@/lib/navigation"
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-line bg-white">
+    <footer className="mt-auto border-t border-line bg-surface">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${brand.name} home`}>

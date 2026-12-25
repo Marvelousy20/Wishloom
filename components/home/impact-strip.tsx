@@ -12,7 +12,7 @@ export function ImpactStrip() {
   const loop = [...phrases, ...phrases]
 
   return (
-    <section aria-label="What this place stands for" className="border-y border-line bg-white">
+    <section aria-label="What this place stands for" className="border-y border-line bg-surface">
       <p className="sr-only">{phrases.join(". ")}.</p>
       <div className="overflow-hidden py-4">
         <div className="marquee-track flex w-max items-center gap-10 pr-10" aria-hidden="true">

@@ -41,7 +41,7 @@ export function SettingsPanel() {
   const [saved, setSaved] = useState(false)
 
   return (
-    <section className="rounded-[2rem] border border-line bg-white p-6">
+    <section className="rounded-[2rem] border border-line bg-surface p-6">
       <h2 className="font-display text-2xl font-extrabold tracking-tight">
         Account and privacy
       </h2>

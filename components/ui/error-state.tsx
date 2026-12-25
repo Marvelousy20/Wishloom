@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 export function ErrorState({ reset }: { reset: () => void }) {
   return (
     <Container className="py-24">
-      <p className="text-sm font-semibold text-violet">Something went wrong</p>
+      <p className="text-sm font-semibold text-violet-text">Something went wrong</p>
       <h1 className="mt-2 max-w-xl font-display text-4xl font-extrabold tracking-tight">
         This page could not be shown
       </h1>

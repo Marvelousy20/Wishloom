@@ -48,11 +48,11 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <Container className="py-10 sm:py-14">
-      <Link href="/wishes" className="text-sm font-semibold text-violet">
+      <Link href="/wishes" className="text-sm font-semibold text-violet-text">
         Back to wishes
       </Link>
       <article className="mt-6 grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line bg-white">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line bg-surface">
           <Image
             src={wish.image}
             alt={wish.imageAlt}
@@ -64,7 +64,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy">
               {wish.category}
             </span>
             <StatusBadge status={wish.status} />
@@ -120,7 +120,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
             ["They buy it themselves", "The intended path is a purchase from a retailer, or a future coordination service. This site does not take payment."],
             ["Delivery stays private", "A home address, phone number, and email are never part of the public wish."],
           ].map(([title, body]) => (
-            <article key={title} className="rounded-3xl border border-line bg-white p-5">
+            <article key={title} className="rounded-3xl border border-line bg-surface p-5">
               <h3 className="font-display text-xl font-extrabold">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
             </article>
@@ -133,7 +133,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
               href={wish.itemUrl}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-violet"
+              className="font-semibold text-violet-text"
             >
               {wish.itemLabel ?? "Retailer"} (opens in a new tab)
             </a>

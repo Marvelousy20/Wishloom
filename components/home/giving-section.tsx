@@ -41,7 +41,7 @@ export function GivingSection() {
                 >
                   <GiftBox className="h-16 w-16" />
                 </motion.div>
-                <article className="ml-auto max-w-sm rotate-1 rounded-3xl border border-line bg-white p-3 shadow-[0_20px_50px_-28px_rgba(23,21,43,0.45)]">
+                <article className="ml-auto max-w-sm rotate-1 rounded-3xl border border-line bg-surface p-3 shadow-[0_20px_50px_-28px_rgba(23,21,43,0.45)]">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                     <Image
                       src={wish.image}

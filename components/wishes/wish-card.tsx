@@ -10,7 +10,7 @@ export function WishCard({ wish }: { wish: Wish }) {
   const open = wish.status === "open";
 
   return (
-    <article className="group flex h-full flex-col rounded-3xl border border-line bg-white shadow-[0_16px_40px_-28px_rgba(23,21,43,0.55)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(108,59,255,0.35)]">
+    <article className="group flex h-full flex-col rounded-3xl border border-line bg-surface shadow-[0_16px_40px_-28px_rgba(23,21,43,0.55)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(108,59,255,0.35)]">
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl">
         <Image
           src={wish.image}
@@ -23,7 +23,7 @@ export function WishCard({ wish }: { wish: Wish }) {
           <StatusBadge status={wish.status} />
         </div>
         <div className="absolute bottom-3 left-3">
-          <span className="inline-flex rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-ink">
+          <span className="inline-flex rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy">
             {wish.category}
           </span>
         </div>
@@ -31,7 +31,7 @@ export function WishCard({ wish }: { wish: Wish }) {
       <div className={categoryAccent(wish.category) + " h-1"} />
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl leading-snug font-extrabold tracking-tight">
-          <Link href={`/wishes/${wish.id}`} className="hover:text-violet">
+          <Link href={`/wishes/${wish.id}`} className="hover:text-violet-text">
             {wish.title}
           </Link>
         </h3>

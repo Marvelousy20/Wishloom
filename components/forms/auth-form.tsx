@@ -76,7 +76,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           />
           <button
             type="button"
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-muted"
+            className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-muted"
             onClick={() => setShowPassword((value) => !value)}
             aria-pressed={showPassword}
           >
@@ -112,7 +112,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         </Note>
       ) : null}
 
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending} className="min-h-14 w-full text-base">
         {pending ? "Checking…" : signUp ? "Create account" : "Sign in"}
       </Button>
 
@@ -120,14 +120,14 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         {signUp ? (
           <>
             Already have an account?{" "}
-            <Link href={signInPath} className="font-semibold text-violet">
+            <Link href={signInPath} className="font-semibold text-violet-text">
               Sign in
             </Link>
           </>
         ) : (
           <>
             New here?{" "}
-            <Link href={signUpPath} className="font-semibold text-violet">
+            <Link href={signUpPath} className="font-semibold text-violet-text">
               Create an account
             </Link>
           </>
@@ -135,7 +135,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       </p>
       <p className="text-sm leading-6 text-muted">
         You can{" "}
-        <Link href={dashboardPath} className="font-semibold text-violet">
+        <Link href={dashboardPath} className="font-semibold text-violet-text">
           preview the empty dashboard
         </Link>{" "}
         without a session. It stays empty until an account service exists.

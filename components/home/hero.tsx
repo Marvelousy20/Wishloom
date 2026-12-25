@@ -43,7 +43,7 @@ function HeroCard({
   return (
     <Link
       href={`/wishes/${wish.id}`}
-      className={`block rounded-3xl border border-line bg-white p-3 shadow-[0_22px_50px_-28px_rgba(23,21,43,0.55)] transition-transform duration-300 hover:-translate-y-1 ${className ?? ""}`}
+      className={`block rounded-3xl border border-line bg-surface p-3 shadow-[0_22px_50px_-28px_rgba(23,21,43,0.55)] transition-transform duration-300 hover:-translate-y-1 ${className ?? ""}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
         <Image
@@ -104,7 +104,7 @@ export function Hero({ wishes }: { wishes: Wish[] }) {
             className="mt-4 max-w-xl font-display text-[2.35rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[4.15rem]"
           >
             Someone out there could{" "}
-            <span className="text-violet">make your wish come true.</span>
+            <span className="text-violet-text">make your wish come true.</span>
           </motion.h1>
           <motion.p
             variants={item}

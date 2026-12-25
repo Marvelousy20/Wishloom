@@ -2,9 +2,9 @@ import type { ReactNode } from "react"
 import { cn } from "@/lib/cn"
 
 const tones = {
-  sunshine: "border-[#f3d48a] bg-sunshine/45",
-  mint: "border-[#b7ecd8] bg-mint/45",
-  plain: "border-line bg-white",
+  sunshine: "border-[#f3d48a] bg-sunshine/45 text-navy",
+  mint: "border-[#b7ecd8] bg-mint/45 text-navy",
+  plain: "border-line bg-surface text-ink",
 } as const
 
 export function Note({
@@ -15,7 +15,7 @@ export function Note({
   tone?: keyof typeof tones
 }) {
   return (
-    <p className={cn("rounded-2xl border px-4 py-3 text-sm leading-6 text-ink", tones[tone])}>
+    <p className={cn("rounded-2xl border px-4 py-3 text-sm leading-6", tones[tone])}>
       {children}
     </p>
   )

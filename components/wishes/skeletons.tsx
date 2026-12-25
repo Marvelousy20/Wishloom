@@ -6,7 +6,7 @@ function Bone({ className }: { className?: string }) {
 
 export function WishCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-line bg-white">
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface">
       <Bone className="aspect-[4/3] rounded-none" />
       <div className="space-y-3 p-5">
         <Bone className="h-6 w-4/5" />

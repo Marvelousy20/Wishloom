@@ -1,19 +1,42 @@
 @import "tailwindcss";
 
+/*
+  The operating system chooses the palette. color-scheme: light dark lets
+  light-dark() follow prefers-color-scheme. data-theme="light" or "dark"
+  locks one scheme when the header control has saved a choice.
+  --ink is page text and flips with the theme. Text that sits on mint,
+  sunshine, or a white photo chip uses --navy, which never flips.
+  --violet stays the button color. --violet-text is for type on the page,
+  lightened in dark mode so small links stay readable.
+*/
 :root {
-  --background: #fff9f0;
-  --foreground: #17152b;
+  color-scheme: light dark;
+  --background: light-dark(#fff9f0, #12101c);
+  --foreground: light-dark(#17152b, #f7f2ea);
   --violet: #6c3bff;
   --violet-deep: #4b20c9;
+  --violet-text: light-dark(#6c3bff, #d4c8ff);
   --coral: #ff6b6b;
-  --coral-deep: #9e2b3a;
+  --coral-deep: light-dark(#9e2b3a, #ffb4be);
   --sunshine: #ffd166;
   --mint: #8ce6c1;
-  --cream: #fff9f0;
-  --ink: #17152b;
-  --muted: #716d80;
-  --line: #eae4f0;
+  --cream: light-dark(#fff9f0, #12101c);
+  --surface: light-dark(#ffffff, #1c1830);
+  --ink: light-dark(#17152b, #f7f2ea);
+  --muted: light-dark(#716d80, #c8c0d8);
+  --line: light-dark(#eae4f0, #3c3558);
+  --panel: light-dark(#17152b, #241f3d);
+  --on-panel: light-dark(#fff9f0, #f7f2ea);
+  --navy: #17152b;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -26,9 +49,14 @@
   --color-sunshine: var(--sunshine);
   --color-mint: var(--mint);
   --color-cream: var(--cream);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-navy: var(--navy);
+  --color-violet-text: var(--violet-text);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
@@ -45,7 +73,7 @@ body {
 
 ::selection {
   background: #ffd166;
-  color: #17152b;
+  color: var(--navy);
 }
 
 :focus-visible {
@@ -60,10 +88,10 @@ body {
   z-index: 60;
   transform: translateY(-150%);
   border-radius: 0.75rem;
-  background: white;
+  background: var(--surface);
   padding: 0.6rem 1rem;
   font-weight: 600;
-  color: #17152b;
+  color: var(--ink);
 }
 
 .skip-link:focus {

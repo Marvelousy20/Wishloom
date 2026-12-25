@@ -7,14 +7,14 @@ export function ClosingCta() {
   return (
     <section className="py-16 sm:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-cream sm:px-12 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-panel px-6 py-14 text-on-panel sm:px-12 sm:py-20">
           <Spark className="absolute top-8 right-8 h-10 w-10 text-sunshine" />
           <div className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-coral" aria-hidden="true" />
           <div className="relative max-w-2xl">
-            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">
+            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-on-panel sm:text-6xl">
               What if your next good day started with someone else&apos;s?
             </h2>
-            <p className="mt-4 max-w-lg text-lg leading-8 text-[#ddd7ea]">
+            <p className="mt-4 max-w-lg text-lg leading-8 text-on-panel/75">
               Post a wish of your own, or look through the examples and imagine
               the one you would love to fulfil.
             </p>

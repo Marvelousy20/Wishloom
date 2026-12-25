@@ -38,7 +38,7 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
       : "Coordinate a purchase later"
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+    <div className="rounded-[2rem] border border-line bg-surface p-5 sm:p-8">
       <AnimatePresence mode="wait">
         {step === "plan" ? (
           <motion.div
@@ -70,7 +70,7 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
                       href={wish.itemUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-2 inline-flex text-sm font-semibold text-violet"
+                      className="mt-2 inline-flex text-sm font-semibold text-violet-text"
                     >
                       {wish.itemLabel ?? "Example listing"} (opens in a new tab)
                     </a>

@@ -86,7 +86,7 @@ export function Dialog({
           <motion.button
             type="button"
             aria-label="Close dialog"
-            className="absolute inset-0 bg-ink/45"
+            className="absolute inset-0 bg-navy/70"
             onClick={onClose}
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -99,7 +99,7 @@ export function Dialog({
             aria-labelledby={titleId}
             aria-describedby={description ? descriptionId : undefined}
             className={cn(
-              "relative z-10 max-h-[min(90vh,720px)] w-full max-w-lg overflow-y-auto rounded-3xl border border-line bg-cream p-6 shadow-[0_30px_80px_-30px_rgba(23,21,43,0.55)]",
+              "relative z-10 max-h-[min(90vh,720px)] w-full max-w-lg overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-[0_30px_80px_-30px_rgba(23,21,43,0.55)]",
               className,
             )}
             initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -121,7 +121,7 @@ export function Dialog({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-line bg-white text-ink"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">Close</span>

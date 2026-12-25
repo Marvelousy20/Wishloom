@@ -1,6 +1,7 @@
 "use client"
 
 import { Menu, X } from "lucide-react"
+import { ThemeToggle } from "@/components/theme/theme-toggle"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -87,6 +88,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <Button href={signInPath} variant="ghost" size="md">
             Sign In
           </Button>
@@ -98,20 +100,23 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white lg:hidden"
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setMenuPath(open ? null : pathname)}
-        >
-          {open ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface text-ink"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setMenuPath(open ? null : pathname)}
+          >
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          </button>
+        </div>
       </Container>
 
       <AnimatePresence>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { AuthForm } from "@/components/forms/auth-form"
-import { Container } from "@/components/layout/container"
-import { GiftBox } from "@/components/decor/shapes"
+import { AuthScreen } from "@/components/forms/auth-screen"
 import { brand } from "@/lib/brand"
 
 export const metadata: Metadata = {
@@ -11,18 +10,17 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
   return (
-    <Container className="max-w-md py-16">
-      <GiftBox className="h-16 w-16" />
-      <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight">
-        Welcome back
-      </h1>
-      <p className="mt-3 text-base leading-7 text-muted">
-        Sign in to see your wishes. When an authentication provider is connected,
-        a successful sign-in would open your dashboard.
-      </p>
-      <div className="mt-8">
-        <AuthForm mode="sign-in" />
-      </div>
-    </Container>
+    <AuthScreen
+      eyebrow="Sign in"
+      title="Welcome back."
+      lede="This is the door to your wishes. It is ready for a real sign-in service, and it will not pretend one is already here."
+      points={[
+        "Your password stays in this browser and is never sent to a server.",
+        "A successful check still does not start a session.",
+        "The dashboard preview stays empty until an account exists.",
+      ]}
+    >
+      <AuthForm mode="sign-in" />
+    </AuthScreen>
   )
 }

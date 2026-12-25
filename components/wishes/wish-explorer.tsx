@@ -155,7 +155,7 @@ export function WishExplorer({
             type="button"
             onClick={() => setFiltersOpen(true)}
             aria-expanded={filtersOpen}
-            className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 text-base font-semibold"
+            className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 text-base font-semibold"
           >
             <span className="inline-flex items-center gap-2">
               <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function WishExplorer({
                   key={filter.id}
                   type="button"
                   onClick={filter.clear}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3.5 text-sm font-semibold"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-surface px-3.5 text-sm font-semibold"
                 >
                   {filter.label}
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function WishExplorer({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="min-h-11 px-2 text-sm font-semibold text-violet"
+                className="min-h-11 px-2 text-sm font-semibold text-violet-text"
               >
                 Clear all
               </button>
@@ -215,8 +215,8 @@ export function WishExplorer({
                 className={cn(
                   "shrink-0 rounded-2xl px-3.5 py-2 text-sm font-semibold",
                   active
-                    ? "bg-ink text-white"
-                    : "border border-line bg-white text-ink hover:border-violet/30",
+                    ? "bg-violet text-white"
+                    : "border border-line bg-surface text-ink hover:border-violet/30",
                 )}
               >
                 {category}
@@ -287,7 +287,7 @@ export function WishExplorer({
             <button
               type="button"
               onClick={clearFilters}
-              className="h-11 px-2 text-sm font-semibold text-violet"
+              className="h-11 px-2 text-sm font-semibold text-violet-text"
             >
               Clear filters
             </button>
@@ -302,7 +302,7 @@ export function WishExplorer({
       </p>
 
       {shown.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-dashed border-line bg-white px-6 py-14 text-center">
+        <div className="mt-8 rounded-3xl border border-dashed border-line bg-surface px-6 py-14 text-center">
           <Spark className="mx-auto h-8 w-8 text-coral" />
           <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight">
             No wishes match that search
@@ -379,8 +379,8 @@ export function WishExplorer({
                       "min-h-12 rounded-2xl px-3 py-2 text-center text-sm font-semibold leading-5",
                       category === "All" && "col-span-2",
                       active
-                        ? "bg-ink text-white"
-                        : "border border-line bg-white text-ink",
+                        ? "bg-violet text-white"
+                        : "border border-line bg-surface text-ink",
                     )}
                   >
                     {category}
@@ -454,7 +454,7 @@ export function WishExplorer({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="min-h-12 text-sm font-semibold text-violet"
+                className="min-h-12 text-sm font-semibold text-violet-text"
               >
                 Clear all filters
               </button>

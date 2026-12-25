@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 export default function NotFound() {
   return (
     <Container className="py-24">
-      <p className="text-sm font-semibold text-violet">404</p>
+      <p className="text-sm font-semibold text-violet-text">404</p>
       <h1 className="mt-2 max-w-xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
         That page is not here
       </h1>

@@ -71,7 +71,7 @@ export function MakeWishForm() {
       : "Price not added"
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+    <div className="rounded-[2rem] border border-line bg-surface p-5 sm:p-8">
       <ol className="mb-8 flex gap-3 text-sm font-semibold" aria-label="Progress">
         {[
           ["write", "Write"],
@@ -80,7 +80,7 @@ export function MakeWishForm() {
         ].map(([id, label], index) => (
           <li
             key={id}
-            className={step === id ? "text-violet" : "text-muted"}
+            className={step === id ? "text-violet-text" : "text-muted"}
             aria-current={step === id ? "step" : undefined}
           >
             {index + 1}. {label}
@@ -360,7 +360,7 @@ export function MakeWishForm() {
                 <img src={imageUrl} alt="" className="aspect-[4/3] w-full object-cover" />
               ) : (
                 <div className="flex aspect-[4/3] items-end bg-[linear-gradient(145deg,#6C3BFF,#FF6B6B)] p-5">
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy">
                     {draft.category}
                   </span>
                 </div>
@@ -377,7 +377,7 @@ export function MakeWishForm() {
                 <p className="text-sm font-semibold">{priceText}</p>
                 <p className="text-sm text-muted">{draft.category}</p>
                 {draft.itemUrl ? (
-                  <p className="text-sm break-all text-violet">{draft.itemUrl}</p>
+                  <p className="text-sm break-all text-violet-text">{draft.itemUrl}</p>
                 ) : null}
               </div>
             </article>

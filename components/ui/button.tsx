@@ -11,10 +11,10 @@ const variants = {
   primary:
     "bg-violet text-white shadow-[0_12px_30px_-16px_rgba(108,59,255,0.95)] hover:bg-violet-deep",
   secondary:
-    "border border-line bg-white text-ink hover:border-violet/35 hover:bg-cream",
-  ghost: "text-ink hover:bg-white",
-  sunshine: "bg-sunshine text-ink hover:bg-[#f2c34d]",
-  inverse: "bg-white text-ink hover:bg-cream",
+    "border border-line bg-surface text-ink hover:border-violet/35 hover:bg-cream",
+  ghost: "text-ink hover:bg-surface",
+  sunshine: "bg-sunshine text-navy hover:bg-[#f2c34d]",
+  inverse: "bg-white text-navy hover:bg-cream",
 } as const;
 
 const sizes = {

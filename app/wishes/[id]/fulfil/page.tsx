@@ -38,10 +38,10 @@ async function FulfilContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <Container className="py-12 sm:py-16">
-      <Link href={`/wishes/${wish.id}`} className="text-sm font-semibold text-violet">
+      <Link href={`/wishes/${wish.id}`} className="text-sm font-semibold text-violet-text">
         Back to the wish
       </Link>
-      <p className="mt-6 text-sm font-semibold text-violet">Fulfil a wish</p>
+      <p className="mt-6 text-sm font-semibold text-violet-text">Fulfil a wish</p>
       <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
         {wish.title}
       </h1>

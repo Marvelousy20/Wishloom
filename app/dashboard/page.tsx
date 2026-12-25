@@ -41,7 +41,7 @@ export default function DashboardPage() {
         </Note>
         <div className="grid gap-4 md:grid-cols-3">
           {panels.map((panel) => (
-            <article key={panel.title} className="rounded-3xl border border-line bg-white p-5">
+            <article key={panel.title} className="rounded-3xl border border-line bg-surface p-5">
               <Spark className="h-5 w-5 text-coral" />
               <h2 className="mt-4 font-display text-xl font-extrabold tracking-tight">
                 {panel.title}

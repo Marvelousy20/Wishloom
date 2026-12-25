@@ -32,7 +32,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <Reveal>
-          <p className="text-sm font-semibold text-violet">How it works</p>
+          <p className="text-sm font-semibold text-violet-text">How it works</p>
           <h2 className="mt-2 max-w-xl font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
             Three gentle steps. No competition.
           </h2>
@@ -44,21 +44,21 @@ export function HowItWorks() {
 
         <div className="relative mt-12 grid gap-5 lg:grid-cols-3">
           <svg
-            className="pointer-events-none absolute top-16 right-[12%] left-[12%] hidden h-8 lg:block"
+            className="pointer-events-none absolute top-16 right-[12%] left-[12%] hidden h-8 text-line lg:block"
             viewBox="0 0 800 40"
             fill="none"
             aria-hidden="true"
           >
             <path
               d="M0 22C140 22 180 6 400 20s260 18 400-2"
-              stroke="#EAE4F0"
+              stroke="currentColor"
               strokeWidth="2"
               strokeDasharray="7 9"
             />
           </svg>
           {steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.08} className="h-full">
-              <article className="relative h-full rounded-3xl border border-line bg-white p-6">
+              <article className="relative h-full rounded-3xl border border-line bg-surface p-6">
                 <div className={`flex h-20 w-20 items-center justify-center rounded-3xl ${step.tone}`}>
                   <step.art className="h-16 w-16" />
                 </div>

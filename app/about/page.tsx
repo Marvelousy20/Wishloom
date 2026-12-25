@@ -38,7 +38,7 @@ export default function AboutPage() {
         </p>
         <p>
           Read the{" "}
-          <Link href="/trust-and-safety" className="font-semibold text-violet">
+          <Link href="/trust-and-safety" className="font-semibold text-violet-text">
             trust and safety
           </Link>{" "}
           notes for what this preview does, and what it deliberately does not claim
