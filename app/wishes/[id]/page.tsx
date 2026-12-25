@@ -91,8 +91,8 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
 
           <div className="mt-6">
             <Note>
-              This is an illustrative wish, written to show the product. It is not
-              a request from a real person.
+              This is an example wish, written to show how a wish looks. It is
+              not a request from a real person.
             </Note>
           </div>
 
@@ -101,8 +101,8 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
               <Button href={`/wishes/${wish.id}/fulfil`}>Fulfil This Wish</Button>
             ) : (
               <Note tone="mint">
-                This example wish is already marked fulfilled. The fulfil demo is
-                closed so it does not look like a second gift is needed.
+                This example wish is already marked fulfilled, so it is not open
+                for another gift.
               </Note>
             )}
             <ReportWish title={wish.title} />
@@ -117,7 +117,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
             ["Someone chooses it", "A wish moves forward only if a person decides to help. Nothing is guaranteed."],
-            ["They buy it themselves", "The intended path is a purchase from a retailer, or a future coordination service. This site does not take payment."],
+            ["They buy it themselves", "WishloomAI does not take payment. A giver who wants to help can write to the operations team."],
             ["Delivery stays private", "A home address, phone number, and email are never part of the public wish."],
           ].map(([title, body]) => (
             <article key={title} className="rounded-3xl border border-line bg-surface p-5">
@@ -128,7 +128,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
         </div>
         {wish.itemUrl ? (
           <p className="mt-4 text-sm leading-6 text-muted">
-            Example item link:{" "}
+            Item link:{" "}
             <a
               href={wish.itemUrl}
               target="_blank"
@@ -137,7 +137,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
             >
               {wish.itemLabel ?? "Retailer"} (opens in a new tab)
             </a>
-            . It is not a reserved item or a verified listing.
+            . Opening it does not reserve the item.
           </p>
         ) : null}
       </section>
@@ -145,7 +145,7 @@ async function WishDetail({ params }: { params: Promise<{ id: string }> }) {
       {related.length > 0 ? (
         <section className="mt-14">
           <h2 className="font-display text-3xl font-extrabold tracking-tight">
-            Other example wishes
+            More wishes like this
           </h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {related.map((item) => (

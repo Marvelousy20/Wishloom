@@ -21,12 +21,12 @@ export function GivingSection() {
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <Spark className="h-6 w-6 text-coral" />
-              <h2 className="mt-4 max-w-xl font-display text-4xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl">
+              <h2 className="mt-4 max-w-xl font-display text-4xl font-extrabold tracking-[-0.03em] text-navy sm:text-5xl">
                 You don&apos;t have to change the world. Just someone&apos;s world.
               </h2>
-              <p className="mt-4 max-w-lg text-lg leading-8 text-ink/80">
-                One thoughtful gift can make a real difference in someone&apos;s day.
-                Find a wish that speaks to you and help make it happen.
+              <p className="mt-4 max-w-lg text-lg leading-8 text-navy/80">
+                Find a wish that fits what you can give. WishloomAI keeps the
+                details clear, so you can decide without guessing.
               </p>
               <div className="mt-8">
                 <Button href={discoverPath}>Find a Wish to Fulfil</Button>

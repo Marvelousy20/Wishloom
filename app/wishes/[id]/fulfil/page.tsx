@@ -65,13 +65,14 @@ async function FulfilContent({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="mt-8 max-w-2xl space-y-4">
         <Note>
-          This is a labelled demo. It explains how a giver could help. It does
-          not collect payment, and finishing it does not mean a gift was bought.
+          This page shows how a giver could help. It does not collect payment,
+          and finishing it does not mean a gift was bought.
         </Note>
         {wish.status === "fulfilled" ? (
           <div className="space-y-4">
             <Note tone="mint">
-              This example wish is already fulfilled, so the demo stops here.
+              This example wish is already fulfilled, so there is nothing further
+              to do here.
             </Note>
             <Button href="/wishes" variant="secondary">
               Find an open wish

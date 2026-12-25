@@ -4,20 +4,50 @@ import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Field, TextArea, TextInput } from "@/components/ui/controls"
 import { Note } from "@/components/ui/note"
+import { brand } from "@/lib/brand"
 import { validateContact, wishLimits } from "@/lib/validation"
 
 export function ContactForm() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [subject, setSubject] = useState("")
   const [message, setMessage] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [unsent, setUnsent] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle")
+  const [failure, setFailure] = useState("")
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const next = validateContact({ name, email, message })
+    const next = validateContact({ name, email, subject, message })
     setErrors(next)
-    setUnsent(Object.keys(next).length === 0)
+    setStatus("idle")
+    if (Object.keys(next).length > 0) return
+
+    setPending(true)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message }),
+      })
+      const payload = (await response.json()) as { ok?: boolean; error?: string }
+      if (!response.ok || !payload.ok) {
+        setFailure(payload.error ?? `We could not deliver your message. Please email ${brand.email}.`)
+        setStatus("failed")
+        return
+      }
+      setStatus("sent")
+      setName("")
+      setEmail("")
+      setSubject("")
+      setMessage("")
+    } catch {
+      setFailure(`We could not deliver your message. Please email ${brand.email}.`)
+      setStatus("failed")
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -45,11 +75,21 @@ export function ContactForm() {
           required
         />
       </Field>
+      <Field label="Subject" htmlFor="contact-subject" error={errors.subject}>
+        <TextInput
+          id="contact-subject"
+          value={subject}
+          onChange={(event) => setSubject(event.target.value)}
+          aria-invalid={errors.subject ? true : undefined}
+          aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+          required
+        />
+      </Field>
       <Field
         label="Message"
         htmlFor="contact-message"
         error={errors.message}
-        hint="Questions about the idea, a wish, or this preview are all welcome."
+        hint="Tell us what you need help with. Leave out payment details."
       >
         <TextArea
           id="contact-message"
@@ -63,13 +103,13 @@ export function ContactForm() {
           required
         />
       </Field>
-      {unsent ? (
-        <Note>
-          This message was not sent. There is no inbox connected yet, so nothing
-          left your browser.
-        </Note>
+      {status === "sent" ? (
+        <Note tone="mint">Your message was sent to {brand.email}.</Note>
       ) : null}
-      <Button type="submit">Send message</Button>
+      {status === "failed" ? <Note>{failure}</Note> : null}
+      <Button type="submit" disabled={pending}>
+        {pending ? "Sending…" : "Send message"}
+      </Button>
     </form>
   )
 }

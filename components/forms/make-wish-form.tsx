@@ -11,6 +11,7 @@ import { formatMoney } from "@/lib/format"
 import { categories, countries, currencies } from "@/lib/types"
 import {
   emptyWishDraft,
+  reviewWish,
   validateImageFile,
   validateWishDraft,
   wishLimits,
@@ -75,7 +76,7 @@ export function MakeWishForm() {
       <ol className="mb-8 flex gap-3 text-sm font-semibold" aria-label="Progress">
         {[
           ["write", "Write"],
-          ["preview", "Preview"],
+          ["preview", "Review"],
           ["done", "Done"],
         ].map(([id, label], index) => (
           <li
@@ -260,7 +261,7 @@ export function MakeWishForm() {
             <Field
               label="Photo"
               htmlFor="wish-image"
-              hint="Optional. JPG, PNG, or WebP, up to 5 MB. The preview stays in your browser."
+              hint="Optional. JPG, PNG, or WebP, up to 5 MB. The photo stays on this page."
               error={imageError ?? undefined}
             >
               <TextInput
@@ -334,8 +335,8 @@ export function MakeWishForm() {
             ) : null}
 
             <Note>
-              Nothing on this form is saved. There is no account and no publishing
-              service connected yet, so the next step is a preview only.
+              {brand.name} checks the wish for a clear title, private details,
+              and requests for cash. You can edit anything before you continue.
             </Note>
             <Button type="submit">Review wish</Button>
           </motion.form>
@@ -352,8 +353,16 @@ export function MakeWishForm() {
               This is the public version
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted">
-              Check it before you finish the preview. It will not be published.
+              Check the public version. {brand.name} looked at the wording before
+              you reached this step.
             </p>
+            <ul className="mt-4 space-y-2">
+              {reviewWish(draft).map((note) => (
+                <li key={note} className="text-sm leading-6 text-muted">
+                  {note}
+                </li>
+              ))}
+            </ul>
             <article className="mt-6 overflow-hidden rounded-3xl border border-line">
               {imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -385,7 +394,7 @@ export function MakeWishForm() {
               <Button variant="secondary" onClick={() => setStep("write")}>
                 Edit wish
               </Button>
-              <Button onClick={() => setStep("done")}>Complete preview</Button>
+              <Button onClick={() => setStep("done")}>Finish wish</Button>
             </div>
           </motion.div>
         ) : null}
@@ -420,16 +429,15 @@ export function MakeWishForm() {
                 ))
               : null}
             <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight">
-              That felt good, didn&apos;t it?
+              Your wish is written
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
-              This is a preview of the moment after someone sends a wish. Your
-              wish was not published, saved, or sent for review. {brand.name} does not
-              have an account or a publishing service connected yet.
+              This wish has not been added to the public list. If you want help
+              with it, email {brand.email}.
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Button variant="secondary" onClick={() => setStep("preview")}>
-                Back to preview
+                Back to the wish
               </Button>
               <Button onClick={reset}>Write another</Button>
             </div>

@@ -34,8 +34,8 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
 
   const pathLabel =
     path === "retailer"
-      ? "Look at an example retailer and buy it yourself"
-      : "Coordinate a purchase later"
+      ? "Look at the retailer listing"
+      : "Ask the operations team to help coordinate"
 
   return (
     <div className="rounded-[2rem] border border-line bg-surface p-5 sm:p-8">
@@ -63,8 +63,8 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
                   <span>
                     <span className="block font-semibold">Buy it from a retailer</span>
                     <span className="mt-1 block text-sm leading-6 text-muted">
-                      Open an example listing, then purchase it yourself. {brand.name}{" "}
-                      never sees your card.
+                      Open the listing and decide for yourself. {brand.name} does
+                      not take payment and never sees your card.
                     </span>
                     <a
                       href={wish.itemUrl}
@@ -72,7 +72,7 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
                       rel="noreferrer"
                       className="mt-2 inline-flex text-sm font-semibold text-violet-text"
                     >
-                      {wish.itemLabel ?? "Example listing"} (opens in a new tab)
+                      {wish.itemLabel ?? "View listing"} (opens in a new tab)
                     </a>
                   </span>
                 </label>
@@ -87,9 +87,9 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
                 <span>
                   <span className="block font-semibold">Coordinate a purchase</span>
                   <span className="mt-1 block text-sm leading-6 text-muted">
-                    A future version could match a giver with a retailer without
-                    exposing a home address. That service is not available yet.
-                    You can still walk through the demo.
+                    Coordination would keep a home address private. That path is
+                    not open on this page. You can email the operations team
+                    instead.
                   </span>
                 </span>
               </label>
@@ -144,7 +144,7 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
               Shipping, customs, and delivery belong to whoever places the order
               with a retailer. A home address is never shown on a wish.
             </Note>
-            <Button onClick={goToConfirm}>Review this demo</Button>
+            <Button onClick={goToConfirm}>Review</Button>
           </motion.div>
         ) : null}
 
@@ -156,7 +156,7 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
             className="space-y-5"
           >
             <h2 className="font-display text-2xl font-extrabold tracking-tight">
-              Confirm the demo
+              Confirm your choice
             </h2>
             <dl className="space-y-3 text-sm leading-6">
               <div>
@@ -187,14 +187,14 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
                 checked={ack}
                 onChange={(event) => setAck(event.target.checked)}
               />
-              <span>I understand this is a demo and no purchase will be made.</span>
+              <span>I understand that no purchase will be made on this page.</span>
             </label>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button variant="secondary" onClick={() => setStep("plan")}>
                 Back
               </Button>
               <Button disabled={!ack} onClick={() => setStep("done")}>
-                Finish demo
+                Finish
               </Button>
             </div>
           </motion.div>
@@ -216,12 +216,12 @@ export function FulfilFlow({ wish }: { wish: Wish }) {
               <GiftBox />
             </motion.div>
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight">
-              Demo complete
+              No gift was sent
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
               No purchase was made, and no payment details were collected. This
-              wish is still an example. A real fulfilment would need a retailer
-              checkout and a connected account, which are not part of this preview.
+              wish is an example. To ask about helping with a wish, email{" "}
+              {brand.email}.
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Button href={`/wishes/${wish.id}`} variant="secondary">

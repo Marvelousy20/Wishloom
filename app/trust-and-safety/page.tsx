@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
 import { Container } from "@/components/layout/container"
 import { PageIntro } from "@/components/layout/page-intro"
-import { Note } from "@/components/ui/note"
 import { brand } from "@/lib/brand"
 
 export const metadata: Metadata = {
   title: "Trust and safety",
-  description: `How ${brand.name} intends to treat people, and what is not built yet.`,
+  description: `The standards ${brand.name} uses for wishes, privacy, and giving.`,
 }
 
 export default function TrustPage() {
@@ -15,75 +14,56 @@ export default function TrustPage() {
       <PageIntro
         eyebrow="Trust & Safety"
         title="Kindness needs clear edges"
-        lede="These are the principles for taking part. Some of the protections below are intentions. They are not live systems yet."
+        lede="A wish should be easy to understand and safe to share. These are the standards for taking part."
       />
       <Container className="max-w-3xl space-y-8 text-[17px] leading-8">
-        <Note>
-          This prototype does not review wishes, verify identities, detect fraud,
-          or protect payments. A report submitted here is not delivered to a
-          moderation team.
-        </Note>
         <section>
           <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Respectful participation
+            Respectful wishes
           </h2>
           <p className="mt-3">
-            Ask for a specific thing, not for cash. Skip the hardship contest.
-            Leave out insults, sexual content, hate, and anything that pressures
-            a stranger to prove they are deserving.
+            Ask for a specific thing, not for cash. Leave out insults, sexual
+            content, hate, and anything that pressures a stranger to prove they
+            are deserving. A wish is a hope, not a hardship contest.
           </p>
         </section>
         <section>
           <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Wish review
+            Clear checks
           </h2>
           <p className="mt-3">
-            A future version should read new wishes before they are public, and
-            remove ones that ask for money, expose private details, or break the
-            guidelines. That review does not happen in this preview. Example
-            wishes are fixtures in the project, not user submissions.
+            When you write a wish, {brand.name} checks the title and description
+            for a specific request, for mentions of cash, and for details such as
+            an address or a phone number. The check helps you edit the wish. It
+            does not publish the wish, and it does not decide who deserves help.
           </p>
         </section>
         <section>
           <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Reporting
+            What stays private
           </h2>
           <p className="mt-3">
-            Every wish page has a report form so the path is visible. Choosing a
-            reason and submitting it shows a confirmation that the report stayed
-            in your browser. Nobody receives it.
-          </p>
-        </section>
-        <section>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Personal information
-          </h2>
-          <p className="mt-3">
-            Public wishes should show a display name, a country if the person
-            allows it, and the wish itself. They should never show a home address,
+            A public wish should show a display name, a country if the person
+            allows it, and the wish itself. It should never show a home address,
             phone number, email, school, or precise location.
           </p>
         </section>
         <section>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Giver anonymity
-          </h2>
+          <h2 className="font-display text-2xl font-extrabold tracking-tight">Reporting</h2>
           <p className="mt-3">
-            The fulfil demo lets a giver choose to stay anonymous or show a
-            display name. That choice is not saved, and there is no public thank-you
-            wall attached to it.
+            Every wish page has a report form. A report is delivered only when
+            the message service accepts it. You can also email {brand.email}.
+            Include the wish title and what feels wrong, and leave out private
+            contact details that do not belong in the report.
           </p>
         </section>
         <section>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight">
-            Fulfilment
-          </h2>
+          <h2 className="font-display text-2xl font-extrabold tracking-tight">Giving</h2>
           <p className="mt-3">
-            The preferred path is a direct purchase from a retailer, or a later
-            coordination service that keeps addresses private. This site does not
-            collect card numbers, does not hold money, and does not mark a real
-            wish fulfilled. Shipping and delivery would belong to the person who
-            places the order.
+            A giver can choose to stay anonymous or show a display name.{" "}
+            {brand.name} does not collect card numbers, does not hold money, and
+            does not mark a wish fulfilled because someone finished the steps on
+            the site. The wishes on the site are examples.
           </p>
         </section>
       </Container>

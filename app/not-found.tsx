@@ -9,8 +9,7 @@ export default function NotFound() {
         That page is not here
       </h1>
       <p className="mt-4 max-w-lg text-lg leading-8 text-muted">
-        The link may be mistyped, or the wish you wanted is not in this example
-        set.
+        The link may be mistyped, or that wish is not on the site.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button href="/">Go home</Button>

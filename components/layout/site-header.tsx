@@ -62,7 +62,7 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
           {primaryNav.map((item) => {
             const active = isActive(pathname, item.href)
             return (
@@ -87,7 +87,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <ThemeToggle />
           <Button href={signInPath} variant="ghost" size="md">
             Sign In
@@ -100,7 +100,7 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -123,7 +123,7 @@ export function SiteHeader() {
         {open ? (
           <motion.div
             id={menuId}
-            className="border-t border-line bg-cream lg:hidden"
+            className="border-t border-line bg-cream xl:hidden"
             initial={reduce ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}

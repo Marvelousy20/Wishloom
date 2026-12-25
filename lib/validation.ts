@@ -142,15 +142,19 @@ export function validatePassword(value: string): string | null {
 export function validateContact(input: {
   name: string
   email: string
+  subject: string
   message: string
 }): Record<string, string> {
   const errors: Record<string, string> = {}
   const name = input.name.trim()
+  const subject = input.subject.trim()
   const message = input.message.trim()
   const emailError = validateEmail(input.email)
   if (name.length < 2) errors.name = "Add your name."
   if (name.length > 80) errors.name = "Keep your name under 80 characters."
   if (emailError) errors.email = emailError
+  if (subject.length < 3) errors.subject = "Add a subject."
+  if (subject.length > 120) errors.subject = "Keep the subject under 120 characters."
   if (message.length < 20) {
     errors.message = "Write at least 20 characters so we know how to help."
   }
@@ -158,4 +162,25 @@ export function validateContact(input: {
     errors.message = `Keep the message under ${wishLimits.contactMessage} characters.`
   }
   return errors
+}
+
+export function reviewWish(input: {
+  title: string
+  description: string
+}): string[] {
+  const text = `${input.title} ${input.description}`.toLowerCase()
+  const notes: string[] = []
+  if (/\b(cash|money|donate|donation|paypal|bank transfer)\b/.test(text)) {
+    notes.push("This wish mentions money. Ask for a specific item instead of cash.")
+  }
+  if (/\b(street|avenue|road|phone|whatsapp|@)\b/.test(text) || /\d{5,}/.test(text)) {
+    notes.push("Leave out addresses, phone numbers, and email addresses.")
+  }
+  if (input.title.trim().split(/\s+/).length < 3) {
+    notes.push("A slightly longer title helps someone see what the wish is.")
+  }
+  if (notes.length === 0) {
+    notes.push("This wish names something specific and does not include the private details we checked for.")
+  }
+  return notes
 }

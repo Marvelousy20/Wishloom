@@ -8,7 +8,7 @@ import { getWishes } from "@/lib/wishes"
 
 export const metadata: Metadata = {
   title: "Discover wishes",
-  description: "Browse example wishes from around the world.",
+  description: "Find a wish by category, place, or budget.",
 }
 
 export default function WishesPage() {
@@ -17,7 +17,7 @@ export default function WishesPage() {
       <PageIntro
         eyebrow="Discover"
         title="Wishes from around the world"
-        lede="Browse wishes from around the world. You never know whose day you might change."
+        lede="Choose a category, a country, or a budget. WishloomAI narrows the list to wishes that fit what you can give."
       />
       <Container>
         <Suspense fallback={<SkeletonGrid />}>

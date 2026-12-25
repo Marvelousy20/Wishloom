@@ -46,8 +46,8 @@ export function SettingsPanel() {
         Account and privacy
       </h2>
       <p className="mt-2 text-sm leading-6 text-muted">
-        These controls show the settings a signed-in person would have. They stay
-        on this page only.
+        These settings stay on this page for the visit. They are saved to an
+        account only after you can sign in.
       </p>
       <div className="mt-6 space-y-4">
         <div>
@@ -73,7 +73,7 @@ export function SettingsPanel() {
             id="settings-email"
             className="mt-2"
             value=""
-            placeholder="Available once an account exists"
+            placeholder="Shown after you sign in"
             disabled
           />
         </div>
@@ -101,8 +101,7 @@ export function SettingsPanel() {
         </Button>
         {saved ? (
           <Note tone="mint">
-            Kept for this visit only. Nothing was stored in an account, because
-            there is no account service yet.
+            Kept for this visit. These settings are not saved to an account.
           </Note>
         ) : null}
       </div>

@@ -28,6 +28,7 @@ export function BrandMark({ className }: { className?: string }) {
         strokeLinecap="round"
         fill="none"
       />
+      <circle cx="24.2" cy="8.2" r="2.1" fill="#8CE6C1" />
     </svg>
   )
 }

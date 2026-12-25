@@ -11,8 +11,8 @@ export function ErrorState({ reset }: { reset: () => void }) {
         This page could not be shown
       </h1>
       <p className="mt-4 max-w-lg text-lg leading-8 text-muted">
-        Try again in a moment. This preview does not save wishes, so nothing of
-        yours was lost.
+        Try again in a moment. If you were writing a wish, the draft may need
+        to be entered again.
       </p>
       <div className="mt-8">
         <Button onClick={reset}>Try again</Button>

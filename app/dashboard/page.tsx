@@ -5,24 +5,25 @@ import { Container } from "@/components/layout/container"
 import { PageIntro } from "@/components/layout/page-intro"
 import { Note } from "@/components/ui/note"
 import { Button } from "@/components/ui/button"
+import { brand } from "@/lib/brand"
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "A preview of your wishes, gifts, and privacy settings.",
+  description: `Your wishes, gifts, and privacy settings on ${brand.name}.`,
 }
 
 const panels = [
   {
     title: "My wishes",
-    body: "When you can sign in and publish a wish, it will live here with a clear status.",
+    body: "Wishes you publish will live here, with a clear status for each one.",
   },
   {
     title: "Fulfilled wishes",
-    body: "Wishes that someone has actually fulfilled will move here. None are recorded yet.",
+    body: "When a wish has been fulfilled, it will move here.",
   },
   {
     title: "Wishes I have helped",
-    body: "This list needs an account. There is no record of gifts, because giving is not connected yet.",
+    body: "Gifts you choose to make will be listed here once an account can keep that record.",
   },
 ]
 
@@ -32,12 +33,12 @@ export default function DashboardPage() {
       <PageIntro
         eyebrow="Your space"
         title="A quiet place for your wishes"
-        lede="This is a preview of the dashboard. It is meant to feel human, not like an admin panel."
+        lede="This is where your wishes and the gifts you help with will sit, once you can sign in."
       />
       <Container className="space-y-8">
         <Note>
-          You are not signed in. Signing in is not connected, so these lists stay
-          empty on purpose.
+          You are not signed in, so these lists are empty. You can still write a
+          wish or browse wishes, or email {brand.email}.
         </Note>
         <div className="grid gap-4 md:grid-cols-3">
           {panels.map((panel) => (
@@ -53,7 +54,7 @@ export default function DashboardPage() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Button href="/make-a-wish" variant="secondary">
-            Preview making a wish
+            Make a wish
           </Button>
           <Button href="/wishes">Discover wishes</Button>
         </div>

@@ -14,7 +14,7 @@ export default function MakeAWishPage() {
       <PageIntro
         eyebrow="Make a wish"
         title="Share something you would love"
-        lede="Keep it specific and kind. You do not need to prove that you deserve it, and you do not need to tell a sad story."
+        lede="Keep it specific and kind. WishloomAI checks the wording so the wish is easy to understand. You do not need to prove that you deserve it."
       />
       <Container className="max-w-3xl">
         <MakeWishForm />

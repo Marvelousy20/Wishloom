@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Field, TextInput } from "@/components/ui/controls"
 import { Note } from "@/components/ui/note"
+import { brand } from "@/lib/brand"
 import { dashboardPath, signInPath, signUpPath } from "@/lib/navigation"
 import { validateEmail, validatePassword } from "@/lib/validation"
 
@@ -59,7 +60,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <Field
         label="Password"
         htmlFor="password"
-        hint="At least 8 characters. It stays in this browser and is not sent anywhere."
+        hint="At least 8 characters. The password stays on this page."
         error={errors.password}
       >
         <div className="relative">
@@ -106,9 +107,9 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
 
       {unavailable ? (
         <Note>
-          {signUp ? "An account was not created." : "You were not signed in."} No
-          authentication provider is connected, so this form cannot start a
-          session. Your password was cleared and was not sent to a server.
+          {signUp ? "An account was not created." : "You were not signed in."}{" "}
+          Accounts are not open yet. Your password was cleared. You can email{" "}
+          {brand.email} if you need help.
         </Note>
       ) : null}
 
@@ -136,9 +137,9 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <p className="text-sm leading-6 text-muted">
         You can{" "}
         <Link href={dashboardPath} className="font-semibold text-violet-text">
-          preview the empty dashboard
-        </Link>{" "}
-        without a session. It stays empty until an account service exists.
+          open your dashboard
+        </Link>
+        . It stays empty until you can sign in.
       </p>
     </form>
   )

@@ -9,19 +9,19 @@ import {
 const steps = [
   {
     title: "Make a wish",
-    body: "Share something you would genuinely love to receive. Keep it simple.",
+    body: "Name the thing you would love. WishloomAI checks that the wish is specific, respectful, and free of private details.",
     art: NoteIllustration,
     tone: "bg-violet/10",
   },
   {
     title: "Discover a wish",
-    body: "Explore wishes from people around the world and find one you would love to fulfil.",
+    body: "Choose a category, a place, or a budget. WishloomAI narrows the list to wishes that fit what you can give.",
     art: CompassIllustration,
     tone: "bg-coral/15",
   },
   {
     title: "Make it happen",
-    body: "Help someone receive their wish through a straightforward process.",
+    body: "Read the wish in plain language, then decide. A gift happens only when a person chooses to help.",
     art: GiftIllustration,
     tone: "bg-sunshine/50",
   },
@@ -34,11 +34,11 @@ export function HowItWorks() {
         <Reveal>
           <p className="text-sm font-semibold text-violet-text">How it works</p>
           <h2 className="mt-2 max-w-xl font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-            Three gentle steps. No competition.
+            Three clear steps. You stay in charge.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-            A wish is fulfilled only when someone chooses to help. Nothing here
-            is guaranteed, and this preview does not place orders or take payment.
+            WishloomAI helps with the writing and the finding. A wish moves
+            forward only when someone chooses to help, and nothing is guaranteed.
           </p>
         </Reveal>
 

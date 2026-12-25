@@ -3,10 +3,11 @@
 import { Flag } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
-import { Field, Select, TextArea } from "@/components/ui/controls"
+import { Field, Select, TextArea, TextInput } from "@/components/ui/controls"
 import { Dialog } from "@/components/ui/dialog"
 import { Note } from "@/components/ui/note"
-import { wishLimits } from "@/lib/validation"
+import { brand } from "@/lib/brand"
+import { validateEmail, wishLimits } from "@/lib/validation"
 
 const reasons = [
   "Suspicious request",
@@ -18,18 +19,25 @@ const reasons = [
 export function ReportWish({ title }: { title: string }) {
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState("")
+  const [email, setEmail] = useState("")
   const [details, setDetails] = useState("")
   const [error, setError] = useState<string | null>(null)
-  const [finished, setFinished] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [result, setResult] = useState<"idle" | "sent" | "failed">("idle")
 
   function close() {
     setOpen(false)
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!reason) {
       setError("Choose a reason.")
+      return
+    }
+    const emailError = validateEmail(email)
+    if (emailError) {
+      setError(emailError)
       return
     }
     if (details.length > wishLimits.details) {
@@ -37,7 +45,31 @@ export function ReportWish({ title }: { title: string }) {
       return
     }
     setError(null)
-    setFinished(true)
+    setPending(true)
+    setResult("idle")
+    const message = [
+      `Wish: ${title}`,
+      `Reason: ${reason}`,
+      details.trim() ? `Details: ${details.trim()}` : "Details: none",
+    ].join("\n")
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Wish report",
+          email,
+          subject: `Report: ${title}`.slice(0, 120),
+          message: message.length >= 20 ? message : `${message}\nPlease review this wish.`,
+        }),
+      })
+      const payload = (await response.json()) as { ok?: boolean }
+      setResult(response.ok && payload.ok ? "sent" : "failed")
+    } catch {
+      setResult("failed")
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -45,7 +77,7 @@ export function ReportWish({ title }: { title: string }) {
       <button
         type="button"
         onClick={() => {
-          setFinished(false)
+          setResult("idle")
           setOpen(true)
         }}
         className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
@@ -57,15 +89,11 @@ export function ReportWish({ title }: { title: string }) {
         open={open}
         onClose={close}
         title={`Report “${title}”`}
-        description="Tell us what feels off. Reports in this preview are not delivered to a review team."
+        description={`Tell us what feels off. A delivered report goes to ${brand.email}.`}
       >
-        {finished ? (
+        {result === "sent" ? (
           <div className="space-y-4">
-            <Note>
-              This report was not sent. There is no moderation service connected,
-              so a person will not review it. The form is here so the path is
-              ready.
-            </Note>
+            <Note tone="mint">Your report was sent to {brand.email}.</Note>
             <Button onClick={close}>Close</Button>
           </div>
         ) : (
@@ -86,6 +114,16 @@ export function ReportWish({ title }: { title: string }) {
                 ))}
               </Select>
             </Field>
+            <Field label="Your email" htmlFor="report-email">
+              <TextInput
+                id="report-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </Field>
             <Field
               label="Details"
               htmlFor="report-details"
@@ -99,7 +137,14 @@ export function ReportWish({ title }: { title: string }) {
                 aria-describedby="report-details-hint"
               />
             </Field>
-            <Button type="submit">Submit report</Button>
+            {result === "failed" ? (
+              <Note>
+                We could not deliver this report. Please email {brand.email}.
+              </Note>
+            ) : null}
+            <Button type="submit" disabled={pending}>
+              {pending ? "Sending…" : "Submit report"}
+            </Button>
           </form>
         )}
       </Dialog>

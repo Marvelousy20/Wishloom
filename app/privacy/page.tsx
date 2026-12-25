@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
 import { Container } from "@/components/layout/container"
 import { PageIntro } from "@/components/layout/page-intro"
-import { Note } from "@/components/ui/note"
 import { brand } from "@/lib/brand"
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `What this ${brand.name} preview collects, and what it does not.`,
+  description: `How ${brand.name} handles the information you share on this site.`,
 }
 
 export default function PrivacyPage() {
@@ -14,30 +13,52 @@ export default function PrivacyPage() {
     <div className="pb-20">
       <PageIntro
         eyebrow="Privacy"
-        title="A draft for this preview"
-        lede="This is not a finished privacy policy and it is not legal advice. It describes what this version of the site actually does."
+        title="What we keep, and what stays with you"
+        lede={`${brand.name} collects only what a page needs in order to work. This notice describes the site as it operates today.`}
       />
       <Container className="max-w-3xl space-y-5 text-[17px] leading-8">
-        <Note>Draft — October 2026. No account system is connected.</Note>
+        <h2 className="font-display text-2xl font-extrabold tracking-tight">Browsing</h2>
         <p>
-          Pages are served from the app itself. The example wishes are written
-          into the project. Browsing them does not create a profile.
+          You can read wishes without an account. The wishes on the site are
+          examples stored with the website. Browsing them does not create a
+          profile.
         </p>
+
+        <h2 className="pt-4 font-display text-2xl font-extrabold tracking-tight">
+          What stays in your browser
+        </h2>
         <p>
-          The make-a-wish form, the fulfil demo, sign-in, contact, reports, and
-          dashboard settings keep what you type in your browser for that visit.
-          Photos you add for a wish preview are not uploaded. Passwords are
-          cleared after the sign-in screen explains that no session was created,
-          and they are not sent to a server.
+          If you choose light or dark mode, that choice is saved in this browser
+          so the site can follow it next time. Wish drafts, photos you attach to
+          a draft, sign-in fields, and dashboard settings stay on the page for
+          the visit. They are not sent to {brand.name}, and they are not sent to
+          an AI provider.
         </p>
+
+        <h2 className="pt-4 font-display text-2xl font-extrabold tracking-tight">
+          Messages you send
+        </h2>
         <p>
-          There is no payment form, so card numbers are never requested. Do not
-          put a home address, phone number, or government ID into any field.
+          The contact form and a wish report send the name, email, subject, and
+          message you enter to {brand.name} so they can be delivered to{" "}
+          {brand.email}. If delivery fails, the site tells you the message was
+          not sent. Do not include payment details, a home address, or someone
+          else&apos;s private information.
         </p>
+
+        <h2 className="pt-4 font-display text-2xl font-extrabold tracking-tight">Payments</h2>
         <p>
-          If a real account, publishing, and payment flow are added later, this
-          page should be replaced with a policy that names the providers, the
-          data they receive, and how long it is kept.
+          {brand.name} does not ask for card numbers and does not process
+          payments.
+        </p>
+
+        <h2 className="pt-4 font-display text-2xl font-extrabold tracking-tight">Questions</h2>
+        <p>
+          Write to{" "}
+          <a className="font-semibold text-violet-text" href={`mailto:${brand.email}`}>
+            {brand.email}
+          </a>{" "}
+          if you want to ask what happened to a message you sent.
         </p>
       </Container>
     </div>

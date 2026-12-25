@@ -7,6 +7,7 @@ import Link from "next/link"
 import { Container } from "@/components/layout/container"
 import { Spark } from "@/components/decor/shapes"
 import { Button } from "@/components/ui/button"
+import { brand } from "@/lib/brand"
 import { discoverPath, makeWishPath } from "@/lib/navigation"
 import type { Wish } from "@/lib/types"
 
@@ -97,22 +98,28 @@ export function Hero({ wishes }: { wishes: Wish[] }) {
             className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-muted"
           >
             <Spark className="h-3.5 w-3.5 text-coral" />
-            A LITTLE KINDNESS GOES A LONG WAY
+            CLEAR WISHES, THOUGHTFUL GIVING
+          </motion.p>
+          <motion.p
+            variants={item}
+            className="mt-4 text-sm font-semibold text-violet-text"
+          >
+            AI-Powered Gift Discovery
           </motion.p>
           <motion.h1
             variants={item}
-            className="mt-4 max-w-xl font-display text-[2.35rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[4.15rem]"
+            className="mt-2 max-w-xl font-display text-[2.35rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[4.15rem]"
           >
-            Someone out there could{" "}
-            <span className="text-violet-text">make your wish come true.</span>
+            Share a wish.{" "}
+            <span className="text-violet-text">Find one you can fulfil.</span>
           </motion.h1>
           <motion.p
             variants={item}
             className="mt-5 max-w-xl text-lg leading-8 text-muted"
           >
-            A place where wishes meet kind strangers. Share something you have
-            been hoping for, discover someone else&apos;s wish, or be the reason
-            someone&apos;s day changes.
+            {brand.name} helps you put a wish into clear words, and helps someone
+            else find a wish that fits what they can give. You decide what to
+            share and whom to help.
           </motion.p>
           <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href={makeWishPath}>Make a Wish</Button>
@@ -121,7 +128,7 @@ export function Hero({ wishes }: { wishes: Wish[] }) {
             </Button>
           </motion.div>
           <motion.p variants={item} className="mt-4 text-sm text-muted">
-            No begging. No pressure. Just people making good things happen.
+            No begging. No pressure. A wish is a hope, not a hardship story.
           </motion.p>
         </motion.div>
 

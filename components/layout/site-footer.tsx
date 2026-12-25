@@ -13,8 +13,8 @@ export function SiteFooter() {
             <Wordmark />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-            People post wishes. Other people make them come true. A place for
-            dignified, joyful giving — without the begging.
+            {brand.name} helps people share a clear wish and helps others find a
+            wish that fits what they can give.
           </p>
         </div>
         <nav aria-label="Explore">
@@ -44,7 +44,10 @@ export function SiteFooter() {
       </Container>
       <Container className="border-t border-line py-6">
         <p className="text-sm text-muted">
-          Made for the moments when people show up for people.
+          Clear wishes. Thoughtful giving. Questions:{" "}
+          <a className="font-semibold text-ink" href={`mailto:${brand.email}`}>
+            {brand.email}
+          </a>
         </p>
       </Container>
     </footer>

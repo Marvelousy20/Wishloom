@@ -5,7 +5,7 @@ import { brand } from "@/lib/brand"
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: `Sign in to ${brand.name}. Authentication is not connected yet.`,
+  description: `Sign in to ${brand.name}.`,
 }
 
 export default function SignInPage() {
@@ -13,11 +13,11 @@ export default function SignInPage() {
     <AuthScreen
       eyebrow="Sign in"
       title="Welcome back."
-      lede="This is the door to your wishes. It is ready for a real sign-in service, and it will not pretend one is already here."
+      lede="An account will hold your wishes and the gifts you have helped with. Sign-in is not open on this site yet."
       points={[
-        "Your password stays in this browser and is never sent to a server.",
-        "A successful check still does not start a session.",
-        "The dashboard preview stays empty until an account exists.",
+        "Your password is checked on this page and is not stored.",
+        "A completed form does not start a session.",
+        `Questions can go to ${brand.email}.`,
       ]}
     >
       <AuthForm mode="sign-in" />

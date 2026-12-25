@@ -1,6 +1,7 @@
 /** Change this value to rename the product. The wordmark reads it from here. */
 export const brand = {
-  name: "Wishloom",
+  name: "WishloomAI",
   description:
-    "A place where people post wishes and other people make them come true.",
+    "WishloomAI helps people share a clear wish and helps others find a wish they can fulfil.",
+  email: "operations@wishloomai.com",
 } as const

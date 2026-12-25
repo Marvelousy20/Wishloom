@@ -21,10 +21,23 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: `${brand.name} — Wishes, met with kindness`,
+    default: `${brand.name} — Clear wishes, thoughtful giving`,
     template: `%s · ${brand.name}`,
   },
   description: brand.description,
+  applicationName: brand.name,
+  openGraph: {
+    title: `${brand.name} — Clear wishes, thoughtful giving`,
+    description: brand.description,
+    siteName: brand.name,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: `${brand.name} — Clear wishes, thoughtful giving`,
+    description: brand.description,
+  },
 }
 
 export const viewport: Viewport = {

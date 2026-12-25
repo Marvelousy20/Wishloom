@@ -296,9 +296,9 @@ export function WishExplorer({
       </div>
 
       <p className="mt-6 text-sm text-muted" aria-live="polite">
-        Showing {shown.length} of {filtered.length} example{" "}
-        {filtered.length === 1 ? "wish" : "wishes"}. These are illustrations, not
-        requests from real people.
+        Showing {shown.length} of {filtered.length}{" "}
+        {filtered.length === 1 ? "wish" : "wishes"}. These wishes are examples,
+        not requests from real people.
       </p>
 
       {shown.length === 0 ? (
@@ -308,8 +308,8 @@ export function WishExplorer({
             No wishes match that search
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
-            Try another word, category, or budget. The example set is small, so a
-            narrower filter can empty the grid.
+            Try another word, category, or budget. A narrower choice can leave
+            no wishes in the list.
           </p>
           <div className="mt-6 flex justify-center">
             <Button variant="secondary" onClick={clearFilters}>
